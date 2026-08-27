@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MeshChirp User Guide</title>
+<style>
+  :root {
+    --bg: #0b0d0f; --bg-card: #14181d; --bg-code: #1a1f26;
+    --fg: #e6e8eb; --fg-dim: #9aa4af; --fg-muted: #5c6773;
+    --accent: #22c55e; --accent-dim: rgba(34,197,94,.15);
+    --border: #232830; --radius: 8px;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --mono: "JetBrains Mono", "SF Mono", Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--fg); font-family: var(--font);
+    line-height: 1.65; max-width: 920px; margin: 0 auto; padding: 32px 24px;
+  }
+  h1 { font-size: 28px; margin-bottom: 6px; }
+  h2 { font-size: 20px; margin: 40px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 15px; margin: 24px 0 8px; color: var(--accent); }
+  p { margin-bottom: 12px; color: var(--fg-dim); }
+  strong { color: var(--fg); }
+  code {
+    font-family: var(--mono); font-size: 12px; background: var(--bg-code);
+    padding: 2px 6px; border-radius: 4px; color: var(--accent);
+  }
+  pre {
+    background: var(--bg-code); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 14px 16px; overflow-x: auto; margin-bottom: 16px; font-size: 13px;
+    font-family: var(--mono); color: var(--fg-dim); line-height: 1.5;
+  }
+  pre code { background: none; padding: 0; }
+  .hero {
+    text-align: center; padding: 40px 0 20px;
+  }
+  .hero h1 { font-size: 36px; margin-bottom: 8px; }
+  .hero p { font-size: 16px; max-width: 600px; margin: 0 auto; }
+  .version {
+    display: inline-block; font-family: var(--mono); font-size: 12px;
+    background: var(--accent-dim); color: var(--accent); padding: 3px 10px;
+    border-radius: 12px; margin-bottom: 12px;
+  }
+  .screenshot {
+    margin: 16px 0 24px; text-align: center;
+  }
+  .screenshot img {
+    max-width: 100%; border: 1px solid var(--border); border-radius: var(--radius);
+    box-shadow: 0 4px 24px rgba(0,0,0,.4);
+  }
+  .screenshot .caption {
+    font-size: 12px; color: var(--fg-muted); margin-top: 8px; font-style: italic;
+  }
+  .tip {
+    background: var(--accent-dim); border-left: 3px solid var(--accent);
+    padding: 10px 14px; border-radius: 0 var(--radius) var(--radius) 0;
+    margin: 16px 0; font-size: 13px;
+  }
+  .tip strong { color: var(--accent); }
+  .warn {
+    background: rgba(245,158,11,.1); border-left: 3px solid #f59e0b;
+    padding: 10px 14px; border-radius: 0 var(--radius) var(--radius) 0;
+    margin: 16px 0; font-size: 13px;
+  }
+  .warn strong { color: #f59e0b; }
+  table {
+    width: 100%; border-collapse: collapse; margin: 12px 0 20px; font-size: 13px;
+  }
+  th, td {
+    text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--border);
+  }
+  th { color: var(--fg-muted); font-size: 11px; text-transform: uppercase; letter-spacing: .05em; }
+  td { color: var(--fg-dim); }
+  td code { font-size: 11px; }
+  ul { margin: 8px 0 16px 20px; color: var(--fg-dim); }
+  li { margin-bottom: 4px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .toc {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 16px 20px; margin: 20px 0 32px;
+  }
+  .toc h3 { margin-top: 0; color: var(--fg-muted); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
+  .toc ol { margin-left: 16px; }
+  .toc li { margin-bottom: 3px; }
+  .toc a { color: var(--fg-dim); font-size: 14px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 12px 0; }
+  .cols .col { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; }
+  .cols h4 { font-size: 13px; margin-bottom: 6px; color: var(--fg); }
+  .cols p { font-size: 12px; margin-bottom: 0; }
+  .footer { text-align: center; padding: 40px 0 20px; font-size: 12px; color: var(--fg-muted); border-top: 1px solid var(--border); margin-top: 48px; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <span class="version">v1.14.32 — Linux</span>
+  <h1>MeshChirp</h1>
+  <p>A desktop client for Meshtastic mesh radios. Chat, map, trace routes,
+     monitor telemetry, and inspect every packet — all from your Linux desktop.</p>
+</div>
+
+<div class="toc">
+  <h3>Contents</h3>
+  <ol>
+    <li><a href="#install">Installation</a></li>
+    <li><a href="#connect">Connecting to your device</a></li>
+    <li><a href="#chat">Chat</a></li>
+    <li><a href="#nodes">Nodes</a></li>
+    <li><a href="#telemetry">Telemetry</a></li>
+    <li><a href="#signal">Signal</a></li>
+    <li><a href="#map">Map</a></li>
+    <li><a href="#packets">Packets</a></li>
+    <li><a href="#settings">Settings</a></li>
+    <li><a href="#tips">Tips &amp; tricks</a></li>
+  </ol>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="install">1. Installation</h2>
+
+<p>MeshChirp ships as a <code>.deb</code> package for Ubuntu/Debian-based Linux.
+The installer pulls in all required dependencies automatically.</p>
+
+<pre><code># Install the .deb
+sudo dpkg -i MeshChirp_1.14.32_amd64.deb
+
+# If any dependencies are missing, let apt fix them:
+sudo apt --fix-broken install</code></pre>
+
+<p>After installation, launch it from your application menu or run:</p>
+
+<pre><code>meshchirp</code></pre>
+
+<h3>What you need</h3>
+<ul>
+  <li>A Meshtastic-compatible device (Heltec, RAK, T-Beam, T-Deck, etc.)</li>
+  <li>A USB serial connection <strong>or</strong> TCP/IP connection to your device</li>
+  <li>On Ubuntu/Debian: your user must be in the <code>dialout</code> group for serial access</li>
+</ul>
+
+<pre><code># Add yourself to the dialout group (log out and back in after):
+sudo usermod -aG dialout $USER</code></pre>
+
+<!-- ============================================================ -->
+<h2 id="connect">2. Connecting to your device</h2>
+
+<p>On first launch the <strong>Settings</strong> modal opens automatically. Choose
+your connection type and click <strong>Save &amp; Connect</strong>.</p>
+
+<table>
+  <tr><th>Mode</th><th>What to enter</th></tr>
+  <tr><td><strong>Serial</strong></td><td>Pick the port (e.g. <code>/dev/ttyUSB0</code>) and baud rate. Most Meshtastic devices use 115200.</td></tr>
+  <tr><td><strong>TCP</strong></td><td>Enter the IP address and port of a networked Meshtastic device or MQTT bridge (e.g. <code>192.168.1.42:4403</code>).</td></tr>
+</table>
+
+<div class="tip"><strong>Tip:</strong> The connection status bar at the top of the
+window shows <span style="color:var(--accent)">● connected</span> when the link
+is live, or a red indicator if something went wrong.</div>
+
+<!-- ============================================================ -->
+<h2 id="chat">3. Chat</h2>
+
+<p>The Chat tab is your primary messaging interface. It works exactly like
+a Meshtastic channel — you see messages from every node on the selected
+channel and can send replies.</p>
+
+<div class="screenshot">
+  <img src="screenshots/tab-chat.png" alt="Chat tab showing channel messages">
+  <div class="caption">The Chat tab — messages from all nodes on the LongFast channel</div>
+</div>
+
+<h3>Features</h3>
+<div class="cols">
+  <div class="col">
+    <h4>Channel messages</h4>
+    <p>All traffic on the selected channel appears in chronological order.
+       Each message shows the sender's name, a timestamp, and the message text.
+       A small checkmark indicates the message was acknowledged by the mesh.</p>
+  </div>
+  <div class="col">
+    <h4>Direct messages</h4>
+    <p>Click a node in the Nodes tab to open a DM conversation. Messages
+       sent as DMs are routed directly to that specific node through the mesh.</p>
+  </div>
+</div>
+
+<h3>Sending messages</h3>
+<p>Type in the input bar at the bottom and press Enter or click the send button.
+Your message is queued and transmitted via your Meshtastic device. If the mesh
+is congested, messages may take a few seconds to propagate.</p>
+
+<div class="tip"><strong>Tip:</strong> Messages you sent appear with a ✓ ack
+indicator once at least one node confirms delivery. If the indicator stays
+hollow, the message may not have reached its destination yet.</div>
+
+<!-- ============================================================ -->
+<h2 id="nodes">4. Nodes</h2>
+
+<p>The Nodes tab lists every device your radio has heard on the mesh, sorted
+by most recently active. This is your live network topology view.</p>
+
+<div class="screenshot">
+  <img src="screenshots/tab-nodes.png" alt="Nodes tab showing mesh topology">
+  <div class="caption">The Nodes tab — all heard devices sorted by last contact</div>
+</div>
+
+<h3>Node card information</h3>
+<table>
+  <tr><th>Field</th><th>What it shows</th></tr>
+  <tr><td><strong>Name</strong></td><td>Short name or long name (e.g. "stux" / "Stuxnet Relay")</td></tr>
+  <tr><td><strong>Role</strong></td><td>Client, Router, Router Client, Repeater, or Tracker</td></tr>
+  <tr><td><strong>SNR / RSSI</strong></td><td>Latest signal-to-noise ratio and received signal strength</td></tr>
+  <tr><td><strong>Battery</strong></td><td>Battery percentage and voltage (if the node reports it)</td></tr>
+  <tr><td><strong>Last heard</strong></td><td>How long ago we last received a packet from this node</td></tr>
+  <tr><td><strong>Position</strong></td><td>GPS coordinates if the node has reported its location</td></tr>
+</table>
+
+<h3>Actions</h3>
+<p>Clicking a node opens its <strong>dossier</strong> — a detailed panel with
+additional info and quick actions:</p>
+<ul>
+  <li><strong>📡 Signal</strong> — switch to the Signal tab for this node's SNR history and traceroute</li>
+  <li><strong>📍 Map</strong> — fly to this node's position on the map</li>
+  <li><strong>⇄ Trace</strong> — send a traceroute request to discover the path</li>
+  <li><strong>📍 Request Position</strong> — ask the node for its current GPS fix</li>
+  <li><strong>ℹ Request Node Info</strong> — ask the node to report its hardware/firmware details</li>
+  <li><strong>⭐ Star</strong> — mark as a favourite for quick access in the sidebar</li>
+</ul>
+
+<div class="tip"><strong>Tip:</strong> Nodes you've starred appear in a dedicated
+sidebar section for quick navigation.</div>
+
+<!-- ============================================================ -->
+<h2 id="telemetry">5. Telemetry</h2>
+
+<p>The Telemetry tab shows hardware health data reported by the mesh. Select
+a node from the picker to see its latest metrics.</p>
+
+<div class="screenshot">
+  <img src="screenshots/tab-telemetry.png" alt="Telemetry tab showing battery and environment data">
+  <div class="caption">The Telemetry tab — battery health, signal metrics, and environment sensors</div>
+</div>
+
+<h3>Three panels behind section tabs</h3>
+
+<div class="cols" style="grid-template-columns: 1fr 1fr 1fr">
+  <div class="col">
+    <h4>⚡ Power</h4>
+    <p>Battery gauge with charge level and estimated days remaining. Voltage
+       trace with 4.20V (full) and 3.60V (empty) reference lines.</p>
+  </div>
+  <div class="col">
+    <h4>📡 Airwaves</h4>
+    <p>Channel utilization and air-time TX meters. 24-hour busy strip
+       shows when the channel was active. Congestion zones flagged in amber/red.</p>
+  </div>
+  <div class="col">
+    <h4>🌡️ Environment</h4>
+    <p>Temperature, humidity, and pressure charts. Auto-hides if the
+       selected node has no environmental sensors.</p>
+  </div>
+</div>
+
+<h3>Additional features</h3>
+<ul>
+  <li><strong>KPI tiles</strong> — SNR now/avg/floor, RSSI, battery %, sample count, and hop count at a glance</li>
+  <li><strong>"⏱ updated Xm ago"</strong> — freshness chip showing the age of the newest sample</li>
+  <li><strong>Request Telemetry</strong> — sends a polling request to the selected node</li>
+  <li><strong>Exchange card</strong> — shows the wire-level request/reply log for the selected node</li>
+  <li><strong>Raw tables</strong> — collapsed telemetry and packet tables for deep inspection</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="signal">6. Signal</h2>
+
+<p>The Signal tab provides deep RF diagnostics for a selected node — SNR/RSSI
+history, traceroute visualization, and a probe console for on-demand
+measurements.</p>
+
+<div class="screenshot">
+  <img src="screenshots/tab-signal.png" alt="Signal tab showing charts and traceroute">
+  <div class="caption">The Signal tab — SNR/RSSI history charts, KPI dashboard, and traceroute path</div>
+</div>
+
+<h3>Charts mode</h3>
+<div class="cols">
+  <div class="col">
+    <h4>Signal history</h4>
+    <p>SNR (green) and RSSI (blue) plotted over selectable time ranges
+       (1h / 6h / 24h / 7d). Hover for exact values at any timestamp.
+       Pixel-locked labels scale with your window width.</p>
+  </div>
+  <div class="col">
+    <h4>KPI dashboard</h4>
+    <p>Seven tiles: SNR now (vs average), SNR average, SNR floor,
+       RSSI, Battery, Samples, and <strong>Hops fwd / ret</strong> with
+       an amber ⚠ when asymmetric.</p>
+  </div>
+</div>
+
+<h3>Route section</h3>
+<p>When a traceroute result is available, the Route box shows:</p>
+<ul>
+  <li><strong>Forward path</strong> — your node → intermediate hops → destination, with per-hop SNR color-coded on the metro rail</li>
+  <li><strong>Return path</strong> — destination → intermediate hops → your node</li>
+  <li><strong>Hop badges</strong> — "2 hops" on each direction, amber when asymmetric</li>
+  <li><strong>Distance chip</strong> — "≈ 12.9km" straight-line distance from your node to the target</li>
+</ul>
+
+<h3>Live mode</h3>
+<p>Switch to Live view for the latest single traceroute chain and a probe
+console. The probe console lets you fire traceroutes or telemetry polls on
+a configurable interval (e.g. every 30 seconds).</p>
+
+<!-- ============================================================ -->
+<h2 id="map">7. Map</h2>
+
+<p>The Map tab shows your mesh network on a real map with node positions,
+traceroute paths, signal-strength rings, and movement trails.</p>
+
+<div class="screenshot">
+  <img src="screenshots/tab-map.png" alt="Map tab showing nodes and traceroutes">
+  <div class="caption">The Map tab — node positions, signal rings, traceroute arcs, and trail history</div>
+</div>
+
+<h3>Map features</h3>
+<table>
+  <tr><th>Feature</th><th>Description</th></tr>
+  <tr><td><strong>Node markers</strong></td><td>Green circles at each node's GPS position. Size reflects signal strength. Hover shows a pointer cursor.</td></tr>
+  <tr><td><strong>Signal rings</strong></td><td>Grey coverage rings around each node — larger ring = stronger last-seen signal.</td></tr>
+  <tr><td><strong>Traceroute arcs</strong></td><td>Colored arc lines showing the forward (green) and return (slightly lighter) paths. Per-hop SNR chips at arc midpoints. Direction arrows at 33% and 66% along each arc.</td></tr>
+  <tr><td><strong>Trail lines</strong></td><td>Dashed lines showing a node's position history over time.</td></tr>
+  <tr><td><strong>Label toggle</strong></td><td>Show/hide node name labels on the map.</td></tr>
+</table>
+
+<h3>Popup actions</h3>
+<p>Clicking a node marker opens an info popup with a row of action buttons:</p>
+<div class="cols">
+  <div class="col">
+    <h4>⇄ Trace</h4>
+    <p>Fires a traceroute to that node. Results arrive as a corner toast
+       and appear as arc lines on the map. Button shows "⏳ Tracing…" while
+       waiting.</p>
+  </div>
+  <div class="col">
+    <h4>📍 Position / ℹ Info</h4>
+    <p>Requests GPS fix or node info. All three actions keep you on the
+       map — no tab switching. The popup stays open so you can fire
+       multiple actions in a row.</p>
+  </div>
+</div>
+
+<div class="tip"><strong>Tip:</strong> Use the age/time filter in the map
+overlay controls to show only recent traces, or show everything.</div>
+
+<!-- ============================================================ -->
+<h2 id="packets">8. Packets</h2>
+
+<p>The Packets tab is a raw packet inspector — every byte your device receives
+appears here, decoded and filterable.</p>
+
+<div class="screenshot">
+  <img src="screenshots/tab-packets.png" alt="Packets tab showing raw mesh traffic">
+  <div class="caption">The Packets tab — raw decoded packet traffic with filtering</div>
+</div>
+
+<h3>What you see</h3>
+<ul>
+  <li><strong>Packet ID</strong> — unique Meshtastic packet identifier</li>
+  <li><strong>From / To</strong> — source and destination node numbers</li>
+  <li><strong>Channel</strong> — which channel the packet was on</li>
+  <li><strong>Type</strong> — the protobuf message type (TEXT_MESSAGE, TRACEROUTE, TELEMETRY, POSITION, etc.)</li>
+  <li><strong>Decoded payload</strong> — the message content or telemetry data, human-readable</li>
+  <li><strong>SNR / RSSI</strong> — RF metadata for each received packet</li>
+</ul>
+
+<div class="tip"><strong>Tip:</strong> Use the filter bar to search by node number,
+message type, or text content. This is invaluable for debugging mesh routing issues.</div>
+
+<!-- ============================================================ -->
+<h2 id="settings">9. Settings</h2>
+
+<p>Click the ⚙ gear icon to open Settings. Changes save instantly.</p>
+
+<div class="screenshot">
+  <img src="screenshots/settings.png" alt="Settings modal with connection and theme options">
+  <div class="caption">Settings — connection, appearance, and toast notification preferences</div>
+</div>
+
+<h3>Connection</h3>
+<table>
+  <tr><th>Setting</th><th>Options</th></tr>
+  <tr><td>Mode</td><td><strong>Serial</strong> (USB cable) or <strong>TCP</strong> (network/MQTT)</td></tr>
+  <tr><td>Port</td><td>Serial: auto-detected device list. TCP: host:port input</td></tr>
+  <tr><td>Baud</td><td>Serial only: 9600 / 115200 / 230400 (default 115200)</td></tr>
+</table>
+
+<h3>Theme</h3>
+<p>Choose between <strong>Dark Minimal</strong> and <strong>Radio Operator</strong> —
+two dark-mode themes optimised for extended use.</p>
+
+<h3>Toast popups</h3>
+<p>Control which in-app corner toasts appear for request replies. The master
+switch enables/disables all toasts; individual kinds can be toggled:</p>
+<ul>
+  <li><strong>Traceroute</strong> — path found / timeout notifications</li>
+  <li><strong>Node info</strong> — new nodes reported</li>
+  <li><strong>Position</strong> — GPS ping results</li>
+  <li><strong>Telemetry</strong> — telemetry poll replies</li>
+  <li><strong>Probe-loop activity</strong> — opt-in, off by default (a tuning loop would fire one every few seconds)</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="tips">10. Tips &amp; tricks</h2>
+
+<div class="cols">
+  <div class="col">
+    <h4>🔍 Cross-tab navigation</h4>
+    <p>Clicking "Signal" in a node dossier switches to the Signal tab
+       and auto-selects that node. Same for "Map" — it flies to the
+       node's position.</p>
+  </div>
+  <div class="col">
+    <h4>⌨️ Keyboard shortcuts</h4>
+    <p>Press <code>Escape</code> to close the Settings modal. The chat
+       input supports standard text editing.</p>
+  </div>
+</div>
+
+<div class="cols">
+  <div class="col">
+    <h4>📡 Friends list</h4>
+    <p>Star your most important nodes in the Nodes tab — they appear in
+       a dedicated sidebar section for quick access.</p>
+  </div>
+  <div class="col">
+    <h4>🔄 Probe console</h4>
+    <p>In the Signal tab's Live mode, the probe console lets you fire
+       traceroutes or telemetry polls on a timer — great for measuring
+       link quality over time.</p>
+  </div>
+</div>
+
+<div class="cols">
+  <div class="col">
+    <h4>🗺️ Map controls</h4>
+    <p>Toggle signal rings, trails, labels, and route arcs independently.
+       Set a default "home" view that persists across sessions.</p>
+  </div>
+  <div class="col">
+    <h4>🛰 Packet debugging</h4>
+    <p>The Packets tab is your raw diagnostic view. Filter by type or
+       content to trace exactly what your mesh is doing.</p>
+  </div>
+</div>
+
+<div class="warn"><strong>Network note:</strong> Meshtastic is a low-bandwidth,
+long-range mesh. Messages may take seconds to minutes to propagate depending on
+hop count and congestion. Patience is part of the protocol.</div>
+
+<!-- ============================================================ -->
+<div class="footer">
+  MeshChirp v1.14.32 — Linux &bull; Built for the Meshtastic community
+</div>
+
+</body>
+</html>

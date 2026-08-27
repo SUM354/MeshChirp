@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d1116"/>
+      <stop offset="100%" stop-color="#1d232b"/>
+    </linearGradient>
+    <linearGradient id="meshGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00d4ff"/>
+      <stop offset="100%" stop-color="#7b2ff7"/>
+    </linearGradient>
+    <linearGradient id="chirpGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00e89d"/>
+      <stop offset="100%" stop-color="#00d4ff"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="glowStrong">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+
+  <!-- Subtle grid pattern -->
+  <g opacity="0.06" stroke="#ffffff" stroke-width="1.1">
+    <line x1="0" y1="128" x2="512" y2="128"/>
+    <line x1="0" y1="256" x2="512" y2="256"/>
+    <line x1="0" y1="384" x2="512" y2="384"/>
+    <line x1="128" y1="0" x2="128" y2="512"/>
+    <line x1="256" y1="0" x2="256" y2="512"/>
+    <line x1="384" y1="0" x2="384" y2="512"/>
+  </g>
+
+  <!-- Mesh network nodes and edges -->
+  <g filter="url(#glow)">
+    <!-- Edges (mesh connections) -->
+    <line x1="140" y1="160" x2="220" y2="200" stroke="#ffffff" stroke-width="4.0" opacity="0.5"/>
+    <line x1="220" y1="200" x2="190" y2="300" stroke="#ffffff" stroke-width="4.0" opacity="0.5"/>
+    <line x1="190" y1="300" x2="280" y2="340" stroke="#ffffff" stroke-width="4.0" opacity="0.5"/>
+    <line x1="280" y1="340" x2="350" y2="280" stroke="#ffffff" stroke-width="4.0" opacity="0.5"/>
+    <line x1="350" y1="280" x2="320" y2="180" stroke="#ffffff" stroke-width="4.0" opacity="0.5"/>
+    <line x1="320" y1="180" x2="220" y2="200" stroke="#ffffff" stroke-width="4.0" opacity="0.5"/>
+    <line x1="140" y1="160" x2="320" y2="180" stroke="#ffffff" stroke-width="2.6" opacity="0.3"/>
+    <line x1="190" y1="300" x2="350" y2="280" stroke="#ffffff" stroke-width="2.6" opacity="0.3"/>
+    <line x1="140" y1="160" x2="190" y2="300" stroke="#ffffff" stroke-width="2.6" opacity="0.3"/>
+    <line x1="220" y1="200" x2="350" y2="280" stroke="#ffffff" stroke-width="2.6" opacity="0.3"/>
+
+    <!-- Nodes -->
+    <circle cx="140" cy="160" r="8" fill="#ffffff" opacity="0.9"/>
+    <circle cx="220" cy="200" r="10" fill="#ffffff" opacity="0.95"/>
+    <circle cx="190" cy="300" r="8" fill="#ffffff" opacity="0.9"/>
+    <circle cx="280" cy="340" r="8" fill="#ffffff" opacity="0.85"/>
+    <circle cx="350" cy="280" r="10" fill="#ffffff" opacity="0.95"/>
+    <circle cx="320" cy="180" r="8" fill="#ffffff" opacity="0.9"/>
+  </g>
+
+  <!-- Chirp / sound wave arcs (center-right, like a bird chirping over the mesh) -->
+  <g transform="translate(295, 230)" filter="url(#glowStrong)">
+    <path d="M 10 0 Q 30 -20 50 -10" fill="none" stroke="#eef1f6" stroke-width="6.6" stroke-linecap="round" opacity="0.9"/>
+    <path d="M 15 0 Q 45 -35 75 -18" fill="none" stroke="#eef1f6" stroke-width="5.5" stroke-linecap="round" opacity="0.65"/>
+    <path d="M 20 0 Q 60 -50 100 -25" fill="none" stroke="#eef1f6" stroke-width="4.4" stroke-linecap="round" opacity="0.4"/>
+    <!-- Small bird/beak icon at origin -->
+    <polygon points="0,-4 12,0 0,4" fill="#ffffff" opacity="0.95"/>
+  </g>
+
+  <!-- Text: mesh -->
+  <text x="256" y="430" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="52" font-weight="700" letter-spacing="2" fill="#ffffff">mesh</text>
+
+  <!-- Text: chirp -->
+  <text x="256" y="470" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="42" font-weight="300" letter-spacing="6" fill="#eef1f6">CHIRP</text>
+</svg>

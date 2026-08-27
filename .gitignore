@@ -1,0 +1,12 @@
+# meshchirp/ is its own separate git repo (the live project).
+# Don't slurp it into this outer repo as a nested subdirectory.
+/meshchirp/
+
+# OS noise
+.DS_Store
+Thumbs.db
+
+# Scratch / large build artifacts that shouldn't be versioned here
+node_modules/
+dist/
+src-tauri/target/

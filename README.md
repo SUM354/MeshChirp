@@ -1,36 +1,59 @@
-# MeshChirp — Project Folder
+# MeshChirp
 
-Top-level organization for the MeshChirp desktop app (Meshtastic LoRa chat).
+A desktop client for the [Meshtastic](https://meshtastic.org) LoRa mesh
+network — talk to your radio over serial or TCP and chat/telemetry/inspect
+your mesh from a proper desktop app.
 
-## Layout
+> **Alpha status.** This is an early, daily-driver-quality build tested on
+> Windows and Linux. It has no auto-update yet, so check back here for new
+> releases.
 
-| Path | What it is |
-|---|---|
-| `meshchirp/` | **The live project** — the app source, its own git repo (history, tags, `HANDOFF.md`, `STATUS.md`, `README.md`). All development happens here. |
-| `assets/` | Brand assets — app icons and logos (SVG + PNG at common sizes). |
-| `Linux/` | Packaged Linux builds (`.deb`), the user guide (HTML/PDF), and screenshots. |
-| `archives/` | Historical release snapshots (`meshchirp_vX.Y.Z.zip`) — one per released version, kept forever. The full version history. |
-| `download/` | **Latest release only** — always holds exactly the current version's `meshchirp_vX.Y.Z.zip` (fully versioned name). The easy "grab the newest build" spot. |
-| `.gitignore` | Ignores `/meshchirp/` so the nested repo isn't double-tracked. |
+## Download
 
-## Conventions
+Grab the latest release from the **Releases** page of this repo:
 
-- The definitive source of truth is the `meshchirp/` repo, not this outer
-  folder. New code goes in `meshchirp/`.
-- Design mockups (`.html`) live in `meshchirp/mockups/` (and `meshchirp/design/`
-  for earlier iterations). Don't drop mockups at this top level.
-- This top level only holds non-code deliverables and packaging that sits
-  outside the app repo: brand assets, built installers, and archived releases.
+- **Windows**: `.msi` installer or the NSIS `setup.exe`
+- **Linux**: AppImage (chmod +x and run), `.deb`, or `.rpm`
+- **macOS**: not built/tested yet
 
-## Release-zip workflow (on each version bump)
+For each release, verify the download against the file's SHA-256 checksum
+published alongside the binaries.
 
-Each released `meshchirp_vX.Y.Z.zip` (built from the `meshchirp/` repo and
-including `.git/`) is placed in **two** places:
+## Features
 
-1. `download/` — **replace** the previous zip so this folder always holds
-   the newest version (helps "which one do I grab" tracking).
-2. `archives/` — **append** it, so the full version history accumulates
-   here untouched.
+- Connect over **serial or TCP** (any Meshtastic-compatible radio), with
+  auto-reconnect and persisted settings
+- **Multi-channel chat** on your device's real channels + **direct messages**
+  to any node — with delivery ACKs, quoting, pinning, forwarding and
+  full-text history search
+- **Notifications**: system toasts, per-channel/per-node mute bells, Do Not
+  Disturb, unread badges, tray icon
+- **Nodes**: live device list with signal bars, SNR, battery, hop distance
+  and recency filters; a dossier per node with on-demand position /
+  telemetry / traceroute / node-info requests (channel-aware)
+- **Telemetry**: battery, voltage, channel utilization, environment sensors
+- **Signal**: per-node SNR/RSSI history + on-demand route trace visualization
+- **Map**: live node positions with role-colored markers, signal rings,
+  movement trails and rich popups
+- **Packets**: live decoded-packet inspector for every heard packet
+  (encrypted included), with search/pause
+- **Contacts**: share nodes via official Meshtastic `SharedContact` links,
+  interoperable with the mobile apps
 
-Example: releasing `v1.14.34` puts `meshchirp_v1_14_34.zip` in both
-`download/` (overwriting `..._1_14_33.zip`) and `archives/` (alongside it).
+## Requirements
+
+- A Meshtastic device/radio you can reach over a serial port or TCP
+  (e.g. through a Meshtastic gateway/WebSocket proxy)
+- No registration, cloud, or account needed — everything talks to your
+  radio directly.
+
+## Known gaps (alpha)
+
+- Not yet: writing mesh configuration from the app, multi-device
+  connections at once, in-chat image transfer
+- Windows taskbar badge shows a dot (not an exact unread count)
+- Remote nodes' firmware version round-trip not yet surfaced
+
+## License
+
+MIT — see [LICENSE](LICENSE).

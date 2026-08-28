@@ -1,12 +1,23 @@
-# meshchirp/ is its own separate git repo (the live project).
-# Don't slurp it into this outer repo as a nested subdirectory.
+# This repo is the PUBLIC face of MeshChirp (landing page + release binaries).
+# Everything listed below is local/dev-only and must NEVER be pushed.
+
+# meshchirp/ is the live project (its own repo: source, history, mockups, docs).
+# Not published until we open-source the code.
 /meshchirp/
+
+# Local-only artifact folders — internal release history, builds, mockups.
+/archives/
+/download/
+/Linux/
+/release/
+/docs/
+/assets/
 
 # OS noise
 .DS_Store
 Thumbs.db
 
-# Scratch / large build artifacts that shouldn't be versioned here
+# Build artifacts (in case anything under a subdir gets added directly)
 node_modules/
 dist/
 src-tauri/target/

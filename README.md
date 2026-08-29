@@ -4,6 +4,9 @@ A desktop client for the [Meshtastic](https://meshtastic.org) LoRa mesh
 network — talk to your radio over serial or TCP and chat/telemetry/inspect
 your mesh from a proper desktop app.
 
+> ⬇️ [**Download MeshChirp**](https://github.com/SUM354/MeshChirp/releases)
+> — Windows &amp; Linux, with SHA-256 checksums for every build.
+
 > **Alpha status.** This is an early, daily-driver-quality build tested on
 > Windows and Linux. It has no auto-update yet, so check back here for new
 > releases.

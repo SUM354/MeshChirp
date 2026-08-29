@@ -8,13 +8,68 @@ your mesh from a proper desktop app.
 > Windows and Linux. It has no auto-update yet, so check back here for new
 > releases.
 
+## How to use
+
+### 1. Connect to your radio
+
+Plug in a Meshtastic-compatible radio over USB (or point MeshChirp at a
+TCP gateway/WebSocket proxy) and open the app. Pick your serial port in the
+connection settings and connect — MeshChirp reads your channels, device
+info and the mesh around you automatically.
+
+![Connecting to your radio over serial or TCP](screenshots/connect.png)
+
+### 2. Chat on your channels
+
+Your radio's real channels show up on the left. Tap one and join the
+conversation — MeshChirp shows delivery confirmations on your own messages,
+and every thread supports quoting, pinning, forwarding and full-text
+search. Say goodbye to phone-screen meshtastic.
+
+![Channel conversation with delivery confirmations](screenshots/chat.png)
+
+Direct messages work node-to-node (optionally on an encrypted channel),
+with live E2E/ACK status on each message you send.
+
+![Direct message with delivery ACKs](screenshots/direct-messages.png)
+
+### 3. Nodes, signals and routes
+
+The **Nodes** tab is your live fleet view: signal bars, SNR, battery, hop
+distance and recency at a glance. Open any node's dossier to fire
+on-demand requests straight at the device — position, telemetry,
+traceroute, node info.
+
+![Node fleet list with the node dossier open](screenshots/nodes.png)
+
+The **Signal** tab charts each node's SNR/RSSI history and can trace the
+actual route a packet took across the mesh — try it with a traceroute
+request.
+
+![Per-node SNR history and route trace](screenshots/signal.png)
+
+### 4. See your mesh on the map
+
+Nodes that broadcast a position land on a live map with role-colored
+markers, signal range rings, movement trails and rich popups.
+
+![Live mesh map with node markers and routes](screenshots/map.png)
+
+### 5. Watch every packet
+
+The **Packets** tab is a live decoder for everything the radio hears —
+decoded and encrypted packets alike, timestamped with SNR, hops and port
+— with search and pause.
+
+![Live packet inspector](screenshots/packets.png)
+
 ## Download
 
 Grab the latest release from the **Releases** page of this repo:
 
 - **Windows**: `.msi` installer or the NSIS `setup.exe`
 - **Linux**: AppImage (chmod +x and run), `.deb`, or `.rpm`
-- **macOS**: not built/tested yet
+- **macOS**: not built — no Mac hardware in the development environment
 
 For each release, verify the download against the file's SHA-256 checksum
 published alongside the binaries.

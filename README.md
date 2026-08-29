@@ -1,5 +1,10 @@
 # MeshChirp
 
+[![release](https://img.shields.io/github/v/release/SUM354/MeshChirp?include_prereleases&label=release&color=22c55e&style=flat-square)](https://github.com/SUM354/MeshChirp/releases)
+[![license](https://img.shields.io/github/license/SUM354/MeshChirp?color=8b5cf6&style=flat-square)](LICENSE)
+[![Windows](https://img.shields.io/badge/Windows-0078D6?style=flat-square&logo=windows&logoColor=white)](https://github.com/SUM354/MeshChirp/releases)
+[![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black)](https://github.com/SUM354/MeshChirp/releases)
+
 A desktop client for the [Meshtastic](https://meshtastic.org) LoRa mesh
 network — talk to your radio over serial or TCP and chat/telemetry/inspect
 your mesh from a proper desktop app.

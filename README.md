@@ -82,6 +82,13 @@ Grab the latest release from the **Releases** page of this repo:
 For each release, verify the download against the file's SHA-256 checksum
 published alongside the binaries.
 
+> **Linux system requirement.** The Linux bundles are built on Ubuntu 24.04
+> and link against glibc 2.39, so they need a reasonably recent distro —
+> roughly Ubuntu 24.04+ / Debian 13+ / Fedora 40+ / Arch (current). Older
+> LTS releases like Ubuntu 22.04 (glibc 2.35) may fail to launch because the
+> required `GLIBC_2.39` symbol isn't present. If you're on an older distro,
+> upgrading, or running a newer base is required.
+
 ## Features
 
 - Connect over **serial or TCP** (any Meshtastic-compatible radio), with

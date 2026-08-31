@@ -21,3 +21,5 @@ Thumbs.db
 node_modules/
 dist/
 src-tauri/target/
+# Usage-analytics server (local draft). Never publish.
+/stats-server/
